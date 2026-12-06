@@ -3,170 +3,904 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEO-MAP Moldova – Evaluare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO-MAP Moldova – Test clasa XII</title>
+
 <style>
-:root{--g:#176B5B;--b:#247BA0;--gold:#E7B84B;--bg:#F7F8F5}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#253238}
-header{background:var(--g);color:white;text-align:center;padding:25px 15px}
-main{max-width:900px;margin:24px auto;padding:0 15px}
-.card{background:white;border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
-h2{color:var(--g)}
-button,select{padding:12px;border-radius:7px;border:0;font-size:15px}
-button{background:var(--g);color:white;cursor:pointer;margin:5px}
-button:disabled{opacity:.5}
-select{border:1px solid #bbb;width:100%;margin:10px 0}
-.question{border:1px solid #ddd;border-radius:9px;padding:17px;margin:15px 0}
-.question small{color:var(--b);font-weight:bold}
-.option{display:block;padding:10px;margin:7px 0;background:#f3f6f5;border-radius:6px;cursor:pointer}
-.option:hover{background:#e5efeb}
-.option input{margin-right:9px}
-#result{font-size:19px;font-weight:bold;color:var(--g)}
-.progress{height:9px;background:#ddd;border-radius:10px;overflow:hidden}
-#bar{height:9px;background:var(--gold);width:0}
-footer{text-align:center;padding:20px;color:#666}
+:root {
+  --g:#176B5B;
+  --b:#247BA0;
+  --gold:#E7B84B;
+  --bg:#F7F8F5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#253238;
+}
+header {
+  background:var(--g);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+}
+main {
+  max-width:950px;
+  margin:24px auto;
+  padding:0 15px;
+}
+.card {
+  background:white;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 2px 8px #0001;
+}
+h2,h3 {color:var(--g)}
+button {
+  padding:12px 18px;
+  border:0;
+  border-radius:7px;
+  background:var(--g);
+  color:white;
+  cursor:pointer;
+  margin:5px;
+  font-weight:bold;
+}
+button:hover {opacity:.88}
+button:disabled {opacity:.4;cursor:not-allowed}
+textarea,input,select {
+  width:100%;
+  padding:11px;
+  border:1px solid #bbb;
+  border-radius:7px;
+  margin:7px 0;
+  font:inherit;
+}
+textarea {min-height:90px;resize:vertical}
+.question {
+  border:1px solid #ddd;
+  border-radius:9px;
+  padding:17px;
+  margin:15px 0;
+}
+.option {
+  display:block;
+  padding:10px;
+  margin:7px 0;
+  background:#f1f5f3;
+  border-radius:6px;
+  cursor:pointer;
+}
+.option input {
+  width:auto;
+  margin-right:9px;
+}
+.progress {
+  height:9px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0;
+}
+#bar {
+  height:9px;
+  background:var(--gold);
+  width:0;
+  transition:width .2s;
+}
+.hidden {display:none!important}
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.badge {
+  background:#e7f0ec;
+  color:var(--g);
+  padding:6px 12px;
+  border-radius:20px;
+  display:inline-block;
+  margin:3px;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  color:#666;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+td,th {
+  border:1px solid #ddd;
+  padding:9px;
+  text-align:left;
+}
+th {background:#e7f0ec}
+.small {color:#666;font-size:13px}
+.timer {
+  color:#b23b32;
+  font-size:20px;
+}
+.item-number {
+  color:var(--g);
+  font-weight:bold;
+}
+.score-input {
+  max-width:120px;
+}
+.result-box {
+  padding:15px;
+  background:#f1f5f3;
+  border-radius:8px;
+  margin:12px 0;
+}
+@media print {
+  header {background:white;color:black}
+  button,.no-print {display:none!important}
+  body {background:white}
+  .card {box-shadow:none;border:1px solid #ddd}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>GEO-MAP Moldova</h1>
-<p>Laborator de evaluare și autoevaluare geografică</p>
-<p><b>Tema: Mediul geografic și protecția mediului</b></p>
+  <h1>GEO-MAP Moldova</h1>
+  <p>Laborator de evaluare și autoevaluare geografică</p>
+  <p><b>Test de evaluare – Clasa a XII-a</b></p>
 </header>
 
 <main>
-<section class="card">
-<h2>Test interactiv</h2>
-<p>Testul valorifică itemii din teza de evaluare și itemi suplimentari din aceeași tematică.</p>
-<label><b>Clasa:</b></label>
-<select id="level">
-<option>Clasa a XII-a</option>
-<option>Clasa a IX-a</option>
-<option>Clasa a V-a</option>
+
+<!-- PAGINA INITIALA -->
+
+<section class="card" id="home">
+
+<h2>Test de evaluare – Geografie</h2>
+
+<p>
+<span class="badge">9 itemi</span>
+<span class="badge">70 puncte</span>
+<span class="badge">3 domenii</span>
+</p>
+
+<table>
+<tr>
+<th>Domeniul de evaluare</th>
+<th>Itemi</th>
+<th>Punctaj</th>
+</tr>
+<tr>
+<td>Cunoaștere și înțelegere</td>
+<td>1–3</td>
+<td>18 p.</td>
+</tr>
+<tr>
+<td>Aplicare și operare</td>
+<td>4–7</td>
+<td>36 p.</td>
+</tr>
+<tr>
+<td>Integrare și transfer</td>
+<td>8–9</td>
+<td>16 p.</td>
+</tr>
+<tr>
+<th>Total</th>
+<th>9</th>
+<th>70 p.</th>
+</tr>
+</table>
+
+<label><b>Numele și prenumele elevului</b></label>
+<input id="student" placeholder="Introduceți numele și prenumele">
+
+<label><b>Durata testului</b></label>
+<select id="duration">
+<option value="45">45 minute</option>
+<option value="50" selected>50 minute</option>
+<option value="60">60 minute</option>
 </select>
-<p><b>Structura testului:</b></p>
-<ul>
-<li>Domeniul I – Cunoaștere și înțelegere: 3 itemi</li>
-<li>Domeniul II – Aplicare și operare: 4 itemi</li>
-<li>Domeniul III – Integrare și transfer: 3 itemi</li>
-</ul>
-<p><b>10 întrebări extrase aleatoriu din banca de itemi. 70 de puncte.</b></p>
-<button onclick="startTest()">Începe testul</button>
+
+<p class="small">
+Răspundeți la toate cerințele. Puteți reveni la itemii anteriori
+înainte de predarea testului.
+</p>
+
+<button onclick="startTest()">ÎNCEPE TESTUL</button>
+
 </section>
 
-<section class="card" id="exam" hidden>
-<div class="progress"><div id="bar"></div></div>
-<p id="counter"></p>
-<div id="questions"></div>
-<button onclick="finishTest()">Finalizează testul</button>
+
+<!-- TESTUL -->
+
+<section class="card hidden" id="exam">
+
+<div class="nav">
+<b id="counter">Itemul 1 din 9</b>
+<b id="timer" class="timer">50:00</b>
+</div>
+
+<p id="domain" class="badge"></p>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<div id="questionArea"></div>
+
+<div class="nav no-print">
+<button onclick="previousItem()" id="prev">Înapoi</button>
+<button onclick="nextItem()" id="next">Următorul</button>
+<button onclick="finishTest(false)" id="finish" class="hidden">
+PREDARE TEST
+</button>
+</div>
+
 </section>
 
-<section class="card" id="results" hidden>
+
+<!-- REZULTATE SI EVALUARE -->
+
+<section class="card hidden" id="results">
+
 <h2>Rezultatul evaluării</h2>
-<p id="result"></p>
-<p id="feedback"></p>
-<div id="details"></div>
-<button onclick="startTest()">Generează un test nou</button>
+
+<div id="result"></div>
+
+<div id="grading" class="no-print">
+<h2>Evaluarea profesorului</h2>
+
+<p>
+Atribuiți punctajul obținut de elev pentru fiecare item.
+Punctajul introdus nu poate depăși valoarea maximă.
+</p>
+
+<div id="gradingArea"></div>
+
+<button onclick="calculateResult()">CALCULEAZĂ REZULTATUL</button>
+</div>
+
+<div id="feedback"></div>
+<div id="answers"></div>
+
+<button onclick="window.print()">PRINTEAZĂ REZULTATUL</button>
+<button class="no-print" onclick="location.reload()">TEST NOU</button>
+
 </section>
+
 </main>
 
-<footer>GEO-MAP Moldova | Învățare prin cercetare și evaluare</footer>
+<footer>
+GEO-MAP Moldova | Învățare prin cercetare și evaluare
+</footer>
+
 
 <script>
-const bank={
-I:[
-{q:"Marele Zid Verde este un proiect destinat combaterii extinderii cărui deșert?",a:["Sahara","Gobi","Kalahari","Atacama"],c:1},
-{q:"Ce reprezintă geosistemul?",a:["Un complex teritorial de componente geografice aflate în interacțiune","O singură componentă a reliefului","Un sistem exclusiv antropic","O regiune fără relații naturale"],c:0},
-{q:"Care dintre următoarele este monument al naturii în Republica Moldova?",a:["Rezervația Codrii","Plaiul Fagului","Peștera Emil Racoviță","Rezervația Iagorlâc"],c:2},
-{q:"Ce funcție stimulativă are relieful pentru activitățile umane?",a:["Împiedică orice activitate economică","Favorizează amplasarea localităților pe suprafețe relativ plane","Provoacă întotdeauna alunecări","Exclude agricultura"],c:1},
-{q:"Ce proprietate a solului este esențială pentru agricultură?",a:["Salinitatea excesivă","Fertilitatea","Impermeabilitatea totală","Lipsa humusului"],c:1},
-{q:"Care este o funcție restrictivă a reliefului?",a:["Favorizarea transportului pe terenuri plane","Limitarea construcțiilor pe versanți instabili","Crearea solurilor fertile","Asigurarea resurselor de apă"],c:1}
+
+// ======================================
+// BANCA DIGITALĂ – CLASA XII
+// ======================================
+
+const questions = [
+
+{
+title:"Itemul 1 – Adevărat sau fals?",
+points:4,
+domain:1,
+type:"truefalse",
+items:[
+"Marele Zid Verde, menit să împiedice expansiunea Deșertului Gobi, urmează să fie finalizat în 2050.",
+"Geosistemul este un complex teritorial, cu caracteristici mai omogene decât în cele de rang regional sau global."
 ],
-II:[
-{q:"Care două componente sunt abiotice?",a:["Clima și relieful","Vegetația și fauna","Societatea și vegetația","Fauna și solul"],c:0},
-{q:"Cum influențează clima formarea solului?",a:["Prin temperatură și precipitații care influențează alterarea rocilor și humificarea","Prin eliminarea completă a materiei organice","Prin oprirea proceselor pedogenetice","Fără nicio influență"],c:0},
-{q:"Care este un exemplu de relație dintre societatea umană și relief?",a:["Construirea drumurilor și localităților în funcție de formele de relief","Formarea precipitațiilor","Fotosinteza plantelor","Evaporarea apei"],c:0},
-{q:"Care este o sursă artificială de poluare a apelor?",a:["Erupțiile vulcanice","Deversarea apelor uzate netratate","Eroziunea naturală","Precipitațiile"],c:1},
-{q:"Care poate fi o consecință a poluării ecosistemelor acvatice?",a:["Creșterea biodiversității în toate cazurile","Reducerea oxigenului dizolvat și mortalitatea organismelor","Purificarea spontană a tuturor apelor","Eliminarea substanțelor toxice"],c:1},
-{q:"Care este rolul principal al epurării apelor uzate?",a:["Creșterea concentrației poluanților","Reducerea poluanților înainte de evacuarea apei în mediu","Accelerarea eutrofizării","Eliminarea tuturor resurselor de apă"],c:1},
-{q:"Ce efect are defrișarea asupra concentrației de CO2?",a:["Reduce întotdeauna CO2","Diminuează capacitatea pădurilor de a absorbi CO2 și poate elibera carbon","Nu influențează ciclul carbonului","Transformă CO2 în metan"],c:1},
-{q:"Care este o sursă antropică de emisii de metan?",a:["Fermentația enterică a animalelor de fermă","Evaporarea apei oceanice","Fotosinteza","Formarea norilor"],c:0}
+options:["Adevărat","Fals"]
+},
+
+{
+title:"Itemul 2 – Arii naturale protejate",
+points:6,
+domain:1,
+type:"choice",
+items:[
+"Stabilește corespondența corectă pentru ariile naturale protejate.",
+"Stabilește corespondența corectă pentru monumentele naturii."
 ],
-III:[
-{q:"Care sunt cele două râuri principale ale Republicii Moldova?",a:["Prut și Nistru","Răut și Bâc","Ichel și Botna","Dunărea și Siret"],c:0},
-{q:"În ce districte ale bazinelor hidrografice se gestionează resursele de apă ale Republicii Moldova?",a:["Dunăre și Tisa","Nistru și Dunăre–Prut și Marea Neagră","Volga și Don","Prut și Nipru"],c:1},
-{q:"De ce apele subterane din unele regiuni au calitate scăzută?",a:["Din cauza mineralizării naturale și a contaminării antropice","Din cauza lipsei complete a rocilor","Pentru că nu conțin săruri","Din cauza fotosintezei"],c:0},
-{q:"De ce apa din fântâni poate să nu corespundă normelor sanitare?",a:["Din cauza infiltrării apelor uzate și a îngrășămintelor","Din cauza adâncimii prea mari în toate cazurile","Din cauza absenței precipitațiilor globale","Din cauza curenților oceanici"],c:0},
-{q:"De ce este importantă monitorizarea râurilor Nistru și Prut?",a:["Pentru a identifica poluarea și a coordona protecția resurselor transfrontaliere","Pentru a elimina necesitatea epurării","Pentru a crește deversările","Pentru a opri circuitul apei"],c:0},
-{q:"Care este principala sursă de poluare a aerului în Republica Moldova, potrivit situației-problemă din test?",a:["Transportul auto","Activitatea vulcanică","Pădurile","Evaporarea apei"],c:0},
-{q:"Ce măsură contribuie la reducerea poluării aerului în localități?",a:["Creșterea utilizării transportului individual","Extinderea transportului public și a mobilității alternative","Arderea deșeurilor","Reducerea spațiilor verzi"],c:1},
-{q:"Care este rolul monitoringului calității aerului?",a:["Identificarea concentrațiilor de poluanți și fundamentarea măsurilor de protecție","Creșterea emisiilor","Eliminarea măsurătorilor","Înlocuirea legislației de mediu"],c:0}
+options:[
+["1, 2, 3","2, 3, 5","1, 4, 6"],
+["1, 4, 6","2, 3, 5","1, 2, 6"]
 ]
+},
+
+{
+title:"Itemul 3 – Funcțiile componentelor mediului",
+points:8,
+domain:1,
+type:"open",
+items:[
+"Relieful – funcție stimulativă",
+"Relieful – funcție restrictivă",
+"Solul – funcție stimulativă",
+"Solul – funcție restrictivă"
+]
+},
+
+{
+title:"Itemul 4 – Interacțiunea componentelor mediului",
+points:8,
+domain:2,
+type:"open",
+items:[
+"a) Enumeră două componente abiotice. (2 p.)",
+"b) Argumentează interacțiunea dintre climă și sol, printr-un exemplu. (3 p.)",
+"c) Argumentează interacțiunea dintre societatea umană și relief, printr-un exemplu. (3 p.)"
+]
+},
+
+{
+title:"Itemul 5 – Poluarea apelor",
+points:11,
+domain:2,
+type:"open",
+items:[
+"a) Indică două surse de poluare artificială a apelor. (2 p.)",
+"Un exemplu de poluare naturală a apei. (1 p.)",
+"O sursă de poluare a apelor subterane. (1 p.)",
+"b) Dedu două consecințe ale poluării apelor pentru ecosistemele acvatice. (4 p.)",
+"c) Argumentează rolul epurării apelor uzate în protecția mediului acvatic. (3 p.)"
+]
+},
+
+{
+title:"Itemul 6 – Solul, verigă de legătură",
+points:6,
+domain:2,
+type:"open",
+items:[
+"1. Vegetația – indică rolul solului.",
+"2. Apele – indică rolul solului.",
+"3. Societatea umană – indică rolul solului."
+]
+},
+
+{
+title:"Itemul 7 – Gazele cu efect de seră",
+points:11,
+domain:2,
+type:"open",
+items:[
+"a) Indică tendința concentrației de CH₄ după anul 1800. (1 p.)",
+"b) Indică trei surse antropice ale creșterii concentrației de CO₂ și CH₄. (3 p.)",
+"c) Explică legătura dintre defrișări și creșterea concentrației de CO₂. (3 p.)",
+"d) Indică două măsuri de reducere a poluării aerului în localitățile Republicii Moldova. (4 p.)"
+]
+},
+
+{
+title:"Itemul 8 – Resursele de apă ale Republicii Moldova",
+points:11,
+domain:3,
+type:"open",
+items:[
+"a) Numește două râuri principale și două districte hidrografice ale Republicii Moldova. (4 p.)",
+"b) Explică o cauză a calității scăzute a apelor subterane și o cauză a neconformității apei din fântâni. (4 p.)",
+"c) Argumentează importanța monitoringului calității apelor râurilor Nistru și Prut. (3 p.)"
+]
+},
+
+{
+title:"Itemul 9 – Poluarea și monitoringul aerului",
+points:5,
+domain:3,
+type:"open",
+items:[
+"a) Identifică sursa principală de poluare a aerului. (1 p.)",
+"b) Explică o cauză a creșterii emisiilor transportului auto. (2 p.)",
+"c) Argumentează rolul monitoringului calității aerului. (2 p.)"
+]
+}
+
+];
+
+const points = [4,6,8,8,11,6,11,11,5];
+
+const domainNames = {
+1:"Domeniul I – Cunoaștere și înțelegere",
+2:"Domeniul II – Aplicare și operare",
+3:"Domeniul III – Integrare și transfer"
 };
 
-let current=[];
-let answers={};
 
-function shuffle(arr){
- let a=[...arr];
- for(let i=a.length-1;i>0;i--){
-  let j=Math.floor(Math.random()*(i+1));
-  [a[i],a[j]]=[a[j],a[i]];
- }
- return a;
+// ======================================
+// VARIABILE
+// ======================================
+
+let current = 0;
+let remaining = 0;
+let timerInterval = null;
+let answers = {};
+let submitted = false;
+
+
+// ======================================
+// PORNIREA TESTULUI
+// ======================================
+
+function startTest() {
+
+  const name = document.getElementById("student").value.trim();
+
+  if (!name) {
+    alert("Introduceți numele și prenumele elevului!");
+    return;
+  }
+
+  if (!confirm("Sunteți pregătit să începeți testul?")) {
+    return;
+  }
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+
+  remaining = Number(document.getElementById("duration").value) * 60;
+
+  current = 0;
+
+  renderQuestion();
+  updateTimer();
+
+  timerInterval = setInterval(() => {
+
+    remaining--;
+
+    updateTimer();
+
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      alert("Timpul a expirat! Testul va fi predat.");
+      finishTest(true);
+    }
+
+  },1000);
 }
 
-function startTest(){
- answers={};
- current=[
- ...shuffle(bank.I).slice(0,3),
- ...shuffle(bank.II).slice(0,4),
- ...shuffle(bank.III).slice(0,3)
- ];
- current=current.map(q=>{
-  let opts=shuffle(q.a.map((v,i)=>({v,correct:i===q.c})));
-  return {...q,a:opts.map(x=>x.v),c:opts.findIndex(x=>x.correct)};
- });
- document.getElementById("exam").hidden=false;
- document.getElementById("results").hidden=true;
- document.getElementById("questions").innerHTML="";
- current.forEach((q,i)=>{
-  let domain=i<3?"I. Cunoaștere și înțelegere":i<7?"II. Aplicare și operare":"III. Integrare și transfer";
-  let div=document.createElement("div");
-  div.className="question";
-  div.innerHTML=`<small>${domain} | ${i+1}/10 | 7 puncte</small><p><b>${q.q}</b></p>`;
-  q.a.forEach((v,j)=>{
-   let label=document.createElement("label");
-   label.className="option";
-   let input=document.createElement("input");
-   input.type="radio";input.name="q"+i;input.value=j;
-   label.append(input,document.createTextNode(v));
-   div.appendChild(label);
+
+// ======================================
+// CRONOMETRU
+// ======================================
+
+function updateTimer() {
+
+  const min = Math.floor(remaining / 60);
+  const sec = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    String(min).padStart(2,"0") + ":" +
+    String(sec).padStart(2,"0");
+
+  if (remaining <= 300) {
+    document.getElementById("timer").style.color = "#c0392b";
+  }
+}
+
+
+// ======================================
+// AFISAREA ITEMILOR
+// ======================================
+
+function renderQuestion() {
+
+  const q = questions[current];
+
+  document.getElementById("counter").textContent =
+    `Itemul ${current+1} din ${questions.length}`;
+
+  document.getElementById("domain").textContent =
+    domainNames[q.domain];
+
+  document.getElementById("bar").style.width =
+    ((current+1)/questions.length*100) + "%";
+
+  let html = `
+    <div class="question">
+      <h3>${q.title}</h3>
+      <span class="badge">${q.points} puncte</span>
+  `;
+
+  q.items.forEach((item,i) => {
+
+    html += `
+      <div style="margin-top:20px">
+        <p><b>${item}</b></p>
+    `;
+
+    const saved = answers[current+"_"+i] || "";
+
+    if (q.type === "truefalse") {
+
+      q.options.forEach(option => {
+
+        html += `
+          <label class="option">
+            <input type="radio"
+              name="answer_${i}"
+              value="${option}"
+              ${saved===option?"checked":""}
+              onchange="saveAnswer(${current},${i},this.value)">
+            ${option}
+          </label>
+        `;
+
+      });
+
+    }
+
+    else if (q.type === "choice") {
+
+      html += `
+        <select onchange="saveAnswer(${current},${i},this.value)">
+          <option value="">Selectați răspunsul</option>
+      `;
+
+      q.options[i].forEach(option => {
+
+        html += `
+          <option value="${option}"
+          ${saved===option?"selected":""}>
+          ${option}
+          </option>
+        `;
+
+      });
+
+      html += `</select>`;
+
+    }
+
+    else {
+
+      html += `
+        <textarea
+          placeholder="Scrieți răspunsul aici..."
+          oninput="saveAnswer(${current},${i},this.value)"
+        >${escapeHTML(saved)}</textarea>
+      `;
+
+    }
+
+    html += `</div>`;
+
   });
-  document.getElementById("questions").appendChild(div);
- });
- document.getElementById("counter").textContent="Test nou | "+document.getElementById("level").value;
- document.getElementById("bar").style.width="0%";
- document.getElementById("exam").scrollIntoView({behavior:"smooth"});
+
+  html += `</div>`;
+
+  document.getElementById("questionArea").innerHTML = html;
+
+  document.getElementById("prev").disabled = current===0;
+
+  document.getElementById("next").classList.toggle(
+    "hidden",current===questions.length-1
+  );
+
+  document.getElementById("finish").classList.toggle(
+    "hidden",current!==questions.length-1
+  );
+
 }
 
-function finishTest(){
- let score=0,details="";
- current.forEach((q,i)=>{
-  let selected=document.querySelector(`input[name="q${i}"]:checked`);
-  let ok=selected && Number(selected.value)===q.c;
-  if(ok)score+=7;
-  details+=`<p>${i+1}. ${ok?"✓ Corect":"✗ Incorect"} – ${q.q}<br><small>Răspuns corect: ${q.a[q.c]}</small></p>`;
- });
- document.getElementById("result").textContent="Scor: "+score+" / 70 puncte";
- let grade=score>=63?"Foarte bine!":score>=49?"Bine!":score>=35?"Satisfăcător.":"Este necesară consolidarea cunoștințelor.";
- document.getElementById("feedback").textContent=grade;
- document.getElementById("details").innerHTML="<h3>Analiza răspunsurilor</h3>"+details;
- document.getElementById("results").hidden=false;
- document.getElementById("bar").style.width="100%";
- document.getElementById("results").scrollIntoView({behavior:"smooth"});
+
+// ======================================
+// SALVAREA RASPUNSURILOR
+// ======================================
+
+function saveAnswer(questionIndex,itemIndex,value) {
+
+  answers[questionIndex+"_"+itemIndex] = value;
+
 }
+
+
+// ======================================
+// NAVIGARE
+// ======================================
+
+function previousItem() {
+
+  if (current>0) {
+    current--;
+    renderQuestion();
+  }
+
+}
+
+function nextItem() {
+
+  if (current<questions.length-1) {
+    current++;
+    renderQuestion();
+  }
+
+}
+
+
+// ======================================
+// PREDAREA TESTULUI
+// ======================================
+
+function finishTest(auto=false) {
+
+  if (submitted) return;
+
+  if (!auto) {
+
+    const unanswered = [];
+
+    questions.forEach((q,i) => {
+
+      q.items.forEach((item,j) => {
+
+        if (!answers[i+"_"+j] ||
+            !answers[i+"_"+j].trim()) {
+          unanswered.push(`Itemul ${i+1}, cerința ${j+1}`);
+        }
+
+      });
+
+    });
+
+    if (unanswered.length > 0) {
+
+      const proceed = confirm(
+        "Există cerințe fără răspuns.\n\n" +
+        unanswered.join("\n") +
+        "\n\nDoriți să predați testul?"
+      );
+
+      if (!proceed) return;
+
+    } else {
+
+      if (!confirm("Confirmați predarea testului?")) return;
+
+    }
+
+  }
+
+  submitted = true;
+
+  clearInterval(timerInterval);
+
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+
+  createGrading();
+  showAnswers();
+
+  document.getElementById("grading").classList.remove("hidden");
+
+  document.getElementById("result").innerHTML = `
+    <div class="result-box">
+      <p><b>Elev:</b> ${escapeHTML(
+        document.getElementById("student").value
+      )}</p>
+      <p><b>Status:</b> Test predat</p>
+      <p><b>Răspunsurile au fost înregistrate.</b></p>
+      <p>Evaluarea finală va fi stabilită de profesor.</p>
+    </div>
+  `;
+
+}
+
+
+// ======================================
+// INTERFATA DE EVALUARE A PROFESORULUI
+// ======================================
+
+function createGrading() {
+
+  let html = "";
+
+  questions.forEach((q,i) => {
+
+    html += `
+      <div class="question">
+        <h3>Itemul ${i+1}</h3>
+        <p>${q.title}</p>
+        <p>Punctaj maxim: <b>${q.points} p.</b></p>
+
+        <label>Punctaj acordat:</label>
+
+        <input
+          class="score-input"
+          type="number"
+          min="0"
+          max="${q.points}"
+          step="0.5"
+          value="0"
+          id="score_${i}"
+          oninput="validateScore(this,${q.points})"
+        >
+      </div>
+    `;
+
+  });
+
+  document.getElementById("gradingArea").innerHTML = html;
+
+}
+
+
+// ======================================
+// VALIDAREA PUNCTAJULUI
+// ======================================
+
+function validateScore(input,max) {
+
+  let value = Number(input.value);
+
+  if (value>max) input.value=max;
+  if (value<0) input.value=0;
+
+}
+
+
+// ======================================
+// CALCULAREA REZULTATULUI
+// ======================================
+
+function calculateResult() {
+
+  let total = 0;
+
+  questions.forEach((q,i) => {
+
+    const value = Number(
+      document.getElementById("score_"+i).value
+    );
+
+    total += Math.max(0,Math.min(value,q.points));
+
+  });
+
+  const percent = (total/70*100).toFixed(1);
+
+  let feedback = "";
+
+  if (total>=63) feedback="Performanță foarte bună";
+  else if (total>=53) feedback="Performanță bună";
+  else if (total>=42) feedback="Performanță satisfăcătoare";
+  else if (total>=35) feedback="Nivel minim de realizare";
+  else feedback="Este necesară consolidarea cunoștințelor";
+
+  document.getElementById("result").innerHTML = `
+    <div class="result-box">
+      <h3>Rezultatul final</h3>
+      <p><b>Elev:</b> ${escapeHTML(
+        document.getElementById("student").value
+      )}</p>
+
+      <h2>${total} / 70 puncte</h2>
+
+      <p>Procent de realizare: ${percent}%</p>
+      <p><b>${feedback}</b></p>
+    </div>
+  `;
+
+  document.getElementById("feedback").innerHTML = `
+    <h3>Centralizarea punctajului</h3>
+    <table>
+      <tr>
+        <th>Domeniul de evaluare</th>
+        <th>Punctaj obținut</th>
+        <th>Punctaj maxim</th>
+      </tr>
+      ${makeDomainRow(1)}
+      ${makeDomainRow(2)}
+      ${makeDomainRow(3)}
+      <tr>
+        <th>Total</th>
+        <th>${total}</th>
+        <th>70</th>
+      </tr>
+    </table>
+  `;
+
+  document.getElementById("grading").classList.add("hidden");
+
+  showAnswers();
+
+}
+
+
+function makeDomainRow(domain) {
+
+  let obtained=0;
+  let maximum=0;
+
+  questions.forEach((q,i) => {
+
+    if (q.domain===domain) {
+
+      obtained += Number(
+        document.getElementById("score_"+i).value
+      );
+
+      maximum += q.points;
+
+    }
+
+  });
+
+  return `
+    <tr>
+      <td>${domainNames[domain]}</td>
+      <td>${obtained}</td>
+      <td>${maximum}</td>
+    </tr>
+  `;
+
+}
+
+
+// ======================================
+// AFISAREA RASPUNSURILOR
+// ======================================
+
+function showAnswers() {
+
+  let html = "<h3>Răspunsurile elevului</h3>";
+
+  questions.forEach((q,i) => {
+
+    html += `
+      <div class="question">
+        <h3>${q.title}</h3>
+    `;
+
+    q.items.forEach((item,j) => {
+
+      const answer = answers[i+"_"+j] || "Fără răspuns";
+
+      html += `
+        <p><b>${item}</b></p>
+        <p>${escapeHTML(answer)}</p>
+        <hr>
+      `;
+
+    });
+
+    html += `</div>`;
+
+  });
+
+  document.getElementById("answers").innerHTML = html;
+
+}
+
+
+// ======================================
+// PROTECTIA AFISARII TEXTULUI
+// ======================================
+
+function escapeHTML(value) {
+
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
 </script>
+
 </body>
 </html>
