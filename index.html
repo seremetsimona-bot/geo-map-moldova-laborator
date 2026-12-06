@@ -8,144 +8,159 @@
 
 <style>
 :root {
-  --g:#176B5B;
-  --b:#247BA0;
-  --gold:#E7B84B;
-  --bg:#F7F8F5;
+ --g:#176B5B;
+ --b:#247BA0;
+ --gold:#E7B84B;
+ --bg:#F7F8F5;
 }
 * {box-sizing:border-box}
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:#253238;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:#253238;
 }
 header {
-  background:var(--g);
-  color:white;
-  text-align:center;
-  padding:25px 15px;
+ background:var(--g);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
 }
 main {
-  max-width:950px;
-  margin:24px auto;
-  padding:0 15px;
+ max-width:950px;
+ margin:24px auto;
+ padding:0 15px;
 }
 .card {
-  background:white;
-  border-radius:12px;
-  padding:22px;
-  margin-bottom:18px;
-  box-shadow:0 2px 8px #0001;
+ background:white;
+ border-radius:12px;
+ padding:22px;
+ margin-bottom:18px;
+ box-shadow:0 2px 8px #0001;
 }
 h2,h3 {color:var(--g)}
 button {
-  padding:12px 18px;
-  border:0;
-  border-radius:7px;
-  background:var(--g);
-  color:white;
-  cursor:pointer;
-  margin:5px;
-  font-weight:bold;
+ padding:12px 18px;
+ border:0;
+ border-radius:7px;
+ background:var(--g);
+ color:white;
+ cursor:pointer;
+ margin:5px;
+ font-weight:bold;
 }
 button:hover {opacity:.88}
 button:disabled {opacity:.4;cursor:not-allowed}
 textarea,input,select {
-  width:100%;
-  padding:11px;
-  border:1px solid #bbb;
-  border-radius:7px;
-  margin:7px 0;
-  font:inherit;
+ width:100%;
+ padding:11px;
+ border:1px solid #bbb;
+ border-radius:7px;
+ margin:7px 0;
+ font:inherit;
 }
 textarea {min-height:90px;resize:vertical}
 .question {
-  border:1px solid #ddd;
-  border-radius:9px;
-  padding:17px;
-  margin:15px 0;
+ border:1px solid #ddd;
+ border-radius:9px;
+ padding:17px;
+ margin:15px 0;
 }
 .option {
-  display:block;
-  padding:10px;
-  margin:7px 0;
-  background:#f1f5f3;
-  border-radius:6px;
-  cursor:pointer;
+ display:block;
+ padding:10px;
+ margin:7px 0;
+ background:#f1f5f3;
+ border-radius:6px;
+ cursor:pointer;
 }
-.option input {
-  width:auto;
-  margin-right:9px;
-}
+.option input {width:auto}
 .progress {
-  height:9px;
-  background:#ddd;
-  border-radius:10px;
-  overflow:hidden;
-  margin:12px 0;
+ height:9px;
+ background:#ddd;
+ border-radius:10px;
+ overflow:hidden;
+ margin:12px 0;
 }
 #bar {
-  height:9px;
-  background:var(--gold);
-  width:0;
-  transition:width .2s;
+ height:9px;
+ background:var(--gold);
+ width:0;
+ transition:width .2s;
 }
 .hidden {display:none!important}
 .nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
 }
 .badge {
-  background:#e7f0ec;
-  color:var(--g);
-  padding:6px 12px;
-  border-radius:20px;
-  display:inline-block;
-  margin:3px;
+ background:#e7f0ec;
+ color:var(--g);
+ padding:6px 12px;
+ border-radius:20px;
+ display:inline-block;
+ margin:3px;
 }
 footer {
-  text-align:center;
-  padding:20px;
-  color:#666;
+ text-align:center;
+ padding:20px;
+ color:#666;
 }
 table {
-  width:100%;
-  border-collapse:collapse;
-  margin:15px 0;
+ width:100%;
+ border-collapse:collapse;
+ margin:15px 0;
 }
 td,th {
-  border:1px solid #ddd;
-  padding:9px;
-  text-align:left;
+ border:1px solid #ddd;
+ padding:9px;
+ text-align:left;
 }
 th {background:#e7f0ec}
 .small {color:#666;font-size:13px}
-.timer {
-  color:#b23b32;
-  font-size:20px;
-}
-.item-number {
-  color:var(--g);
-  font-weight:bold;
-}
-.score-input {
-  max-width:120px;
-}
+.timer {color:#b23b32;font-size:20px}
+.score-input {max-width:120px}
 .result-box {
-  padding:15px;
-  background:#f1f5f3;
-  border-radius:8px;
-  margin:12px 0;
+ padding:15px;
+ background:#f1f5f3;
+ border-radius:8px;
+ margin:12px 0;
+}
+.match-row {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ align-items:center;
+ padding:10px;
+ border-bottom:1px solid #eee;
+}
+.match-name {
+ font-weight:bold;
+}
+.match-category {
+ background:#f1f5f3;
+ border-radius:8px;
+ padding:8px;
+}
+.photo-placeholder {
+ background:#e7f0ec;
+ border-radius:9px;
+ padding:12px;
+ text-align:center;
+ color:var(--g);
+ font-size:14px;
+}
+@media(max-width:550px) {
+ .match-row {grid-template-columns:1fr}
 }
 @media print {
-  header {background:white;color:black}
-  button,.no-print {display:none!important}
-  body {background:white}
-  .card {box-shadow:none;border:1px solid #ddd}
+ header {background:white;color:black}
+ button,.no-print {display:none!important}
+ body {background:white}
+ .card {box-shadow:none;border:1px solid #ddd}
 }
 </style>
 </head>
@@ -153,17 +168,14 @@ th {background:#e7f0ec}
 <body>
 
 <header>
-  <h1>GEO-MAP Moldova</h1>
-  <p>Laborator de evaluare și autoevaluare geografică</p>
-  <p><b>Test de evaluare – Clasa a XII-a</b></p>
+<h1>GEO-MAP Moldova</h1>
+<p>Laborator de evaluare și autoevaluare geografică</p>
+<p><b>Test de evaluare – Clasa a XII-a</b></p>
 </header>
 
 <main>
 
-<!-- PAGINA INITIALA -->
-
 <section class="card" id="home">
-
 <h2>Test de evaluare – Geografie</h2>
 
 <p>
@@ -173,31 +185,11 @@ th {background:#e7f0ec}
 </p>
 
 <table>
-<tr>
-<th>Domeniul de evaluare</th>
-<th>Itemi</th>
-<th>Punctaj</th>
-</tr>
-<tr>
-<td>Cunoaștere și înțelegere</td>
-<td>1–3</td>
-<td>18 p.</td>
-</tr>
-<tr>
-<td>Aplicare și operare</td>
-<td>4–7</td>
-<td>36 p.</td>
-</tr>
-<tr>
-<td>Integrare și transfer</td>
-<td>8–9</td>
-<td>16 p.</td>
-</tr>
-<tr>
-<th>Total</th>
-<th>9</th>
-<th>70 p.</th>
-</tr>
+<tr><th>Domeniul de evaluare</th><th>Itemi</th><th>Punctaj</th></tr>
+<tr><td>Cunoaștere și înțelegere</td><td>1–3</td><td>18 p.</td></tr>
+<tr><td>Aplicare și operare</td><td>4–7</td><td>36 p.</td></tr>
+<tr><td>Integrare și transfer</td><td>8–9</td><td>16 p.</td></tr>
+<tr><th>Total</th><th>9</th><th>70 p.</th></tr>
 </table>
 
 <label><b>Numele și prenumele elevului</b></label>
@@ -210,20 +202,12 @@ th {background:#e7f0ec}
 <option value="60">60 minute</option>
 </select>
 
-<p class="small">
-Răspundeți la toate cerințele. Puteți reveni la itemii anteriori
-înainte de predarea testului.
-</p>
-
+<p class="small">Răspundeți la toate cerințele. Puteți reveni la itemii anteriori.</p>
 <button onclick="startTest()">ÎNCEPE TESTUL</button>
-
 </section>
 
 
-<!-- TESTUL -->
-
 <section class="card hidden" id="exam">
-
 <div class="nav">
 <b id="counter">Itemul 1 din 9</b>
 <b id="timer" class="timer">50:00</b>
@@ -231,41 +215,26 @@ Răspundeți la toate cerințele. Puteți reveni la itemii anteriori
 
 <p id="domain" class="badge"></p>
 
-<div class="progress">
-<div id="bar"></div>
-</div>
+<div class="progress"><div id="bar"></div></div>
 
 <div id="questionArea"></div>
 
 <div class="nav no-print">
 <button onclick="previousItem()" id="prev">Înapoi</button>
 <button onclick="nextItem()" id="next">Următorul</button>
-<button onclick="finishTest(false)" id="finish" class="hidden">
-PREDARE TEST
-</button>
+<button onclick="finishTest(false)" id="finish" class="hidden">PREDARE TEST</button>
 </div>
-
 </section>
 
 
-<!-- REZULTATE SI EVALUARE -->
-
 <section class="card hidden" id="results">
-
 <h2>Rezultatul evaluării</h2>
-
 <div id="result"></div>
 
 <div id="grading" class="no-print">
 <h2>Evaluarea profesorului</h2>
-
-<p>
-Atribuiți punctajul obținut de elev pentru fiecare item.
-Punctajul introdus nu poate depăși valoarea maximă.
-</p>
-
+<p>Itemul 2 este verificat automat. Pentru ceilalți itemi, profesorul introduce punctajul acordat.</p>
 <div id="gradingArea"></div>
-
 <button onclick="calculateResult()">CALCULEAZĂ REZULTATUL</button>
 </div>
 
@@ -274,29 +243,19 @@ Punctajul introdus nu poate depăși valoarea maximă.
 
 <button onclick="window.print()">PRINTEAZĂ REZULTATUL</button>
 <button class="no-print" onclick="location.reload()">TEST NOU</button>
-
 </section>
 
 </main>
 
-<footer>
-GEO-MAP Moldova | Învățare prin cercetare și evaluare
-</footer>
-
+<footer>GEO-MAP Moldova | Învățare prin cercetare și evaluare</footer>
 
 <script>
-
-// ======================================
-// BANCA DIGITALĂ – CLASA XII
-// ======================================
 
 const questions = [
 
 {
 title:"Itemul 1 – Adevărat sau fals?",
-points:4,
-domain:1,
-type:"truefalse",
+points:4, domain:1, type:"truefalse",
 items:[
 "Marele Zid Verde, menit să împiedice expansiunea Deșertului Gobi, urmează să fie finalizat în 2050.",
 "Geosistemul este un complex teritorial, cu caracteristici mai omogene decât în cele de rang regional sau global."
@@ -305,25 +264,23 @@ options:["Adevărat","Fals"]
 },
 
 {
-title:"Itemul 2 – Arii naturale protejate",
-points:6,
-domain:1,
-type:"choice",
+title:"Itemul 2 – Corespondența ariilor naturale protejate",
+points:6, domain:1, type:"matching",
 items:[
-"Stabilește corespondența corectă pentru ariile naturale protejate.",
-"Stabilește corespondența corectă pentru monumentele naturii."
+"1. Peștera «Emil Racoviță»",
+"2. Rezervația «Codrii»",
+"3. Rezervația «Iagorlâc»",
+"4. Cheile Butești",
+"5. Rezervația «Plaiul Fagului»",
+"6. Izvorul de la Jeloboc"
 ],
-options:[
-["1, 2, 3","2, 3, 5","1, 4, 6"],
-["1, 4, 6","2, 3, 5","1, 2, 6"]
-]
+options:["A. Arii naturale protejate","B. Monumente ale naturii"],
+correct:["B","A","A","B","A","B"]
 },
 
 {
 title:"Itemul 3 – Funcțiile componentelor mediului",
-points:8,
-domain:1,
-type:"open",
+points:8, domain:1, type:"open",
 items:[
 "Relieful – funcție stimulativă",
 "Relieful – funcție restrictivă",
@@ -334,9 +291,7 @@ items:[
 
 {
 title:"Itemul 4 – Interacțiunea componentelor mediului",
-points:8,
-domain:2,
-type:"open",
+points:8, domain:2, type:"open",
 items:[
 "a) Enumeră două componente abiotice. (2 p.)",
 "b) Argumentează interacțiunea dintre climă și sol, printr-un exemplu. (3 p.)",
@@ -346,9 +301,7 @@ items:[
 
 {
 title:"Itemul 5 – Poluarea apelor",
-points:11,
-domain:2,
-type:"open",
+points:11, domain:2, type:"open",
 items:[
 "a) Indică două surse de poluare artificială a apelor. (2 p.)",
 "Un exemplu de poluare naturală a apei. (1 p.)",
@@ -360,9 +313,7 @@ items:[
 
 {
 title:"Itemul 6 – Solul, verigă de legătură",
-points:6,
-domain:2,
-type:"open",
+points:6, domain:2, type:"open",
 items:[
 "1. Vegetația – indică rolul solului.",
 "2. Apele – indică rolul solului.",
@@ -372,9 +323,7 @@ items:[
 
 {
 title:"Itemul 7 – Gazele cu efect de seră",
-points:11,
-domain:2,
-type:"open",
+points:11, domain:2, type:"open",
 items:[
 "a) Indică tendința concentrației de CH₄ după anul 1800. (1 p.)",
 "b) Indică trei surse antropice ale creșterii concentrației de CO₂ și CH₄. (3 p.)",
@@ -385,9 +334,7 @@ items:[
 
 {
 title:"Itemul 8 – Resursele de apă ale Republicii Moldova",
-points:11,
-domain:3,
-type:"open",
+points:11, domain:3, type:"open",
 items:[
 "a) Numește două râuri principale și două districte hidrografice ale Republicii Moldova. (4 p.)",
 "b) Explică o cauză a calității scăzute a apelor subterane și o cauză a neconformității apei din fântâni. (4 p.)",
@@ -397,9 +344,7 @@ items:[
 
 {
 title:"Itemul 9 – Poluarea și monitoringul aerului",
-points:5,
-domain:3,
-type:"open",
+points:5, domain:3, type:"open",
 items:[
 "a) Identifică sursa principală de poluare a aerului. (1 p.)",
 "b) Explică o cauză a creșterii emisiilor transportului auto. (2 p.)",
@@ -409,498 +354,295 @@ items:[
 
 ];
 
-const points = [4,6,8,8,11,6,11,11,5];
-
 const domainNames = {
 1:"Domeniul I – Cunoaștere și înțelegere",
 2:"Domeniul II – Aplicare și operare",
 3:"Domeniul III – Integrare și transfer"
 };
 
-
-// ======================================
-// VARIABILE
-// ======================================
-
-let current = 0;
-let remaining = 0;
-let timerInterval = null;
-let answers = {};
-let submitted = false;
-
-
-// ======================================
-// PORNIREA TESTULUI
-// ======================================
+let current=0;
+let remaining=0;
+let timerInterval=null;
+let answers={};
+let submitted=false;
+let matchingScore=0;
 
 function startTest() {
+ const name=document.getElementById("student").value.trim();
+ if(!name){alert("Introduceți numele și prenumele elevului!");return;}
+ if(!confirm("Sunteți pregătit să începeți testul?"))return;
 
-  const name = document.getElementById("student").value.trim();
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("exam").classList.remove("hidden");
 
-  if (!name) {
-    alert("Introduceți numele și prenumele elevului!");
-    return;
-  }
+ remaining=Number(document.getElementById("duration").value)*60;
+ current=0;
+ renderQuestion();
+ updateTimer();
 
-  if (!confirm("Sunteți pregătit să începeți testul?")) {
-    return;
-  }
-
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("exam").classList.remove("hidden");
-
-  remaining = Number(document.getElementById("duration").value) * 60;
-
-  current = 0;
-
-  renderQuestion();
+ timerInterval=setInterval(()=>{
+  remaining--;
   updateTimer();
-
-  timerInterval = setInterval(() => {
-
-    remaining--;
-
-    updateTimer();
-
-    if (remaining <= 0) {
-      clearInterval(timerInterval);
-      alert("Timpul a expirat! Testul va fi predat.");
-      finishTest(true);
-    }
-
-  },1000);
-}
-
-
-// ======================================
-// CRONOMETRU
-// ======================================
-
-function updateTimer() {
-
-  const min = Math.floor(remaining / 60);
-  const sec = remaining % 60;
-
-  document.getElementById("timer").textContent =
-    String(min).padStart(2,"0") + ":" +
-    String(sec).padStart(2,"0");
-
-  if (remaining <= 300) {
-    document.getElementById("timer").style.color = "#c0392b";
+  if(remaining<=0){
+   clearInterval(timerInterval);
+   alert("Timpul a expirat! Testul va fi predat.");
+   finishTest(true);
   }
+ },1000);
 }
 
+function updateTimer(){
+ const min=Math.floor(remaining/60);
+ const sec=remaining%60;
+ document.getElementById("timer").textContent=
+ String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+ if(remaining<=300)document.getElementById("timer").style.color="#c0392b";
+}
 
-// ======================================
-// AFISAREA ITEMILOR
-// ======================================
+function renderQuestion(){
+ const q=questions[current];
 
-function renderQuestion() {
+ document.getElementById("counter").textContent=
+ `Itemul ${current+1} din ${questions.length}`;
+ document.getElementById("domain").textContent=domainNames[q.domain];
+ document.getElementById("bar").style.width=
+ ((current+1)/questions.length*100)+"%";
 
-  const q = questions[current];
+ let html=`<div class="question"><h3>${q.title}</h3>
+ <span class="badge">${q.points} puncte</span>`;
 
-  document.getElementById("counter").textContent =
-    `Itemul ${current+1} din ${questions.length}`;
-
-  document.getElementById("domain").textContent =
-    domainNames[q.domain];
-
-  document.getElementById("bar").style.width =
-    ((current+1)/questions.length*100) + "%";
-
-  let html = `
-    <div class="question">
-      <h3>${q.title}</h3>
-      <span class="badge">${q.points} puncte</span>
+ if(q.type==="matching"){
+  html+=`
+  <p><b>Unește fiecare obiectiv natural cu categoria corespunzătoare.</b></p>
+  <div class="photo-placeholder">
+  <b>ARIILOR NATURALE PROTEJATE DIN REPUBLICA MOLDOVA</b>
+  <p>Analizează denumirile și stabilește corespondența.</p>
+  </div>
   `;
 
-  q.items.forEach((item,i) => {
-
-    html += `
-      <div style="margin-top:20px">
-        <p><b>${item}</b></p>
-    `;
-
-    const saved = answers[current+"_"+i] || "";
-
-    if (q.type === "truefalse") {
-
-      q.options.forEach(option => {
-
-        html += `
-          <label class="option">
-            <input type="radio"
-              name="answer_${i}"
-              value="${option}"
-              ${saved===option?"checked":""}
-              onchange="saveAnswer(${current},${i},this.value)">
-            ${option}
-          </label>
-        `;
-
-      });
-
-    }
-
-    else if (q.type === "choice") {
-
-      html += `
-        <select onchange="saveAnswer(${current},${i},this.value)">
-          <option value="">Selectați răspunsul</option>
-      `;
-
-      q.options[i].forEach(option => {
-
-        html += `
-          <option value="${option}"
-          ${saved===option?"selected":""}>
-          ${option}
-          </option>
-        `;
-
-      });
-
-      html += `</select>`;
-
-    }
-
-    else {
-
-      html += `
-        <textarea
-          placeholder="Scrieți răspunsul aici..."
-          oninput="saveAnswer(${current},${i},this.value)"
-        >${escapeHTML(saved)}</textarea>
-      `;
-
-    }
-
-    html += `</div>`;
-
-  });
-
-  html += `</div>`;
-
-  document.getElementById("questionArea").innerHTML = html;
-
-  document.getElementById("prev").disabled = current===0;
-
-  document.getElementById("next").classList.toggle(
-    "hidden",current===questions.length-1
-  );
-
-  document.getElementById("finish").classList.toggle(
-    "hidden",current!==questions.length-1
-  );
-
-}
-
-
-// ======================================
-// SALVAREA RASPUNSURILOR
-// ======================================
-
-function saveAnswer(questionIndex,itemIndex,value) {
-
-  answers[questionIndex+"_"+itemIndex] = value;
-
-}
-
-
-// ======================================
-// NAVIGARE
-// ======================================
-
-function previousItem() {
-
-  if (current>0) {
-    current--;
-    renderQuestion();
-  }
-
-}
-
-function nextItem() {
-
-  if (current<questions.length-1) {
-    current++;
-    renderQuestion();
-  }
-
-}
-
-
-// ======================================
-// PREDAREA TESTULUI
-// ======================================
-
-function finishTest(auto=false) {
-
-  if (submitted) return;
-
-  if (!auto) {
-
-    const unanswered = [];
-
-    questions.forEach((q,i) => {
-
-      q.items.forEach((item,j) => {
-
-        if (!answers[i+"_"+j] ||
-            !answers[i+"_"+j].trim()) {
-          unanswered.push(`Itemul ${i+1}, cerința ${j+1}`);
-        }
-
-      });
-
-    });
-
-    if (unanswered.length > 0) {
-
-      const proceed = confirm(
-        "Există cerințe fără răspuns.\n\n" +
-        unanswered.join("\n") +
-        "\n\nDoriți să predați testul?"
-      );
-
-      if (!proceed) return;
-
-    } else {
-
-      if (!confirm("Confirmați predarea testului?")) return;
-
-    }
-
-  }
-
-  submitted = true;
-
-  clearInterval(timerInterval);
-
-  document.getElementById("exam").classList.add("hidden");
-  document.getElementById("results").classList.remove("hidden");
-
-  createGrading();
-  showAnswers();
-
-  document.getElementById("grading").classList.remove("hidden");
-
-  document.getElementById("result").innerHTML = `
-    <div class="result-box">
-      <p><b>Elev:</b> ${escapeHTML(
-        document.getElementById("student").value
-      )}</p>
-      <p><b>Status:</b> Test predat</p>
-      <p><b>Răspunsurile au fost înregistrate.</b></p>
-      <p>Evaluarea finală va fi stabilită de profesor.</p>
+  q.items.forEach((item,i)=>{
+   const saved=answers[current+"_"+i]||"";
+   html+=`
+   <div class="match-row">
+    <div class="match-name">${item}</div>
+    <div class="match-category">
+     <select onchange="saveAnswer(${current},${i},this.value)">
+      <option value="">Selectează categoria</option>
+      <option value="A" ${saved==="A"?"selected":""}>A. Arii naturale protejate</option>
+      <option value="B" ${saved==="B"?"selected":""}>B. Monumente ale naturii</option>
+     </select>
     </div>
-  `;
-
-}
-
-
-// ======================================
-// INTERFATA DE EVALUARE A PROFESORULUI
-// ======================================
-
-function createGrading() {
-
-  let html = "";
-
-  questions.forEach((q,i) => {
-
-    html += `
-      <div class="question">
-        <h3>Itemul ${i+1}</h3>
-        <p>${q.title}</p>
-        <p>Punctaj maxim: <b>${q.points} p.</b></p>
-
-        <label>Punctaj acordat:</label>
-
-        <input
-          class="score-input"
-          type="number"
-          min="0"
-          max="${q.points}"
-          step="0.5"
-          value="0"
-          id="score_${i}"
-          oninput="validateScore(this,${q.points})"
-        >
-      </div>
-    `;
-
+   </div>`;
   });
+ }
 
-  document.getElementById("gradingArea").innerHTML = html;
+ else{
+  q.items.forEach((item,i)=>{
+   const saved=answers[current+"_"+i]||"";
+   html+=`<div style="margin-top:20px"><p><b>${item}</b></p>`;
 
-}
-
-
-// ======================================
-// VALIDAREA PUNCTAJULUI
-// ======================================
-
-function validateScore(input,max) {
-
-  let value = Number(input.value);
-
-  if (value>max) input.value=max;
-  if (value<0) input.value=0;
-
-}
-
-
-// ======================================
-// CALCULAREA REZULTATULUI
-// ======================================
-
-function calculateResult() {
-
-  let total = 0;
-
-  questions.forEach((q,i) => {
-
-    const value = Number(
-      document.getElementById("score_"+i).value
-    );
-
-    total += Math.max(0,Math.min(value,q.points));
-
-  });
-
-  const percent = (total/70*100).toFixed(1);
-
-  let feedback = "";
-
-  if (total>=63) feedback="Performanță foarte bună";
-  else if (total>=53) feedback="Performanță bună";
-  else if (total>=42) feedback="Performanță satisfăcătoare";
-  else if (total>=35) feedback="Nivel minim de realizare";
-  else feedback="Este necesară consolidarea cunoștințelor";
-
-  document.getElementById("result").innerHTML = `
-    <div class="result-box">
-      <h3>Rezultatul final</h3>
-      <p><b>Elev:</b> ${escapeHTML(
-        document.getElementById("student").value
-      )}</p>
-
-      <h2>${total} / 70 puncte</h2>
-
-      <p>Procent de realizare: ${percent}%</p>
-      <p><b>${feedback}</b></p>
-    </div>
-  `;
-
-  document.getElementById("feedback").innerHTML = `
-    <h3>Centralizarea punctajului</h3>
-    <table>
-      <tr>
-        <th>Domeniul de evaluare</th>
-        <th>Punctaj obținut</th>
-        <th>Punctaj maxim</th>
-      </tr>
-      ${makeDomainRow(1)}
-      ${makeDomainRow(2)}
-      ${makeDomainRow(3)}
-      <tr>
-        <th>Total</th>
-        <th>${total}</th>
-        <th>70</th>
-      </tr>
-    </table>
-  `;
-
-  document.getElementById("grading").classList.add("hidden");
-
-  showAnswers();
-
-}
-
-
-function makeDomainRow(domain) {
-
-  let obtained=0;
-  let maximum=0;
-
-  questions.forEach((q,i) => {
-
-    if (q.domain===domain) {
-
-      obtained += Number(
-        document.getElementById("score_"+i).value
-      );
-
-      maximum += q.points;
-
-    }
-
-  });
-
-  return `
-    <tr>
-      <td>${domainNames[domain]}</td>
-      <td>${obtained}</td>
-      <td>${maximum}</td>
-    </tr>
-  `;
-
-}
-
-
-// ======================================
-// AFISAREA RASPUNSURILOR
-// ======================================
-
-function showAnswers() {
-
-  let html = "<h3>Răspunsurile elevului</h3>";
-
-  questions.forEach((q,i) => {
-
-    html += `
-      <div class="question">
-        <h3>${q.title}</h3>
-    `;
-
-    q.items.forEach((item,j) => {
-
-      const answer = answers[i+"_"+j] || "Fără răspuns";
-
-      html += `
-        <p><b>${item}</b></p>
-        <p>${escapeHTML(answer)}</p>
-        <hr>
-      `;
-
+   if(q.type==="truefalse"){
+    q.options.forEach(option=>{
+     html+=`
+     <label class="option">
+      <input type="radio" name="answer_${i}" value="${option}"
+       ${saved===option?"checked":""}
+       onchange="saveAnswer(${current},${i},this.value)">
+      ${option}
+     </label>`;
     });
-
-    html += `</div>`;
-
+   }
+   else if(q.type==="choice"){
+    html+=`<select onchange="saveAnswer(${current},${i},this.value)">
+    <option value="">Selectați răspunsul</option>`;
+    q.options[i].forEach(option=>{
+     html+=`<option value="${option}" ${saved===option?"selected":""}>${option}</option>`;
+    });
+    html+="</select>";
+   }
+   else{
+    html+=`<textarea placeholder="Scrieți răspunsul aici..."
+     oninput="saveAnswer(${current},${i},this.value)">${escapeHTML(saved)}</textarea>`;
+   }
+   html+="</div>";
   });
+ }
 
-  document.getElementById("answers").innerHTML = html;
-
+ html+="</div>";
+ document.getElementById("questionArea").innerHTML=html;
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").classList.toggle("hidden",current===questions.length-1);
+ document.getElementById("finish").classList.toggle("hidden",current!==questions.length-1);
 }
 
+function saveAnswer(q,i,value){
+ answers[q+"_"+i]=value;
+}
 
-// ======================================
-// PROTECTIA AFISARII TEXTULUI
-// ======================================
+function previousItem(){
+ if(current>0){current--;renderQuestion();}
+}
 
-function escapeHTML(value) {
+function nextItem(){
+ if(current<questions.length-1){current++;renderQuestion();}
+}
 
-  return String(value)
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+function finishTest(auto=false){
+ if(submitted)return;
 
+ if(!auto){
+  const unanswered=[];
+  questions.forEach((q,i)=>{
+   q.items.forEach((item,j)=>{
+    if(!answers[i+"_"+j]||!answers[i+"_"+j].trim()){
+     unanswered.push(`Itemul ${i+1}, cerința ${j+1}`);
+    }
+   });
+  });
+  if(unanswered.length>0){
+   if(!confirm("Există cerințe fără răspuns:\n"+
+   unanswered.join("\n")+"\n\nDoriți să predați testul?"))return;
+  }else if(!confirm("Confirmați predarea testului?"))return;
+ }
+
+ submitted=true;
+ clearInterval(timerInterval);
+ document.getElementById("exam").classList.add("hidden");
+ document.getElementById("results").classList.remove("hidden");
+
+ calculateMatching();
+ createGrading();
+ showAnswers();
+
+ document.getElementById("result").innerHTML=`
+ <div class="result-box">
+ <p><b>Elev:</b> ${escapeHTML(document.getElementById("student").value)}</p>
+ <p><b>Status:</b> Test predat</p>
+ <h3>Itemul 2 – Rezultat automat: ${matchingScore}/6 puncte</h3>
+ </div>`;
+}
+
+function calculateMatching(){
+ const q=questions[1];
+ matchingScore=0;
+ q.correct.forEach((correct,i)=>{
+  if(answers["1_"+i]===correct)matchingScore++;
+ });
+}
+
+function createGrading(){
+ let html="";
+ questions.forEach((q,i)=>{
+  if(i===1){
+   html+=`
+   <div class="question">
+    <h3>Itemul 2 – Corespondență</h3>
+    <p>Evaluat automat: ${matchingScore}/6 puncte</p>
+    <p class="small">Punctajul nu trebuie introdus manual.</p>
+   </div>`;
+  }else{
+   html+=`
+   <div class="question">
+    <h3>Itemul ${i+1}</h3>
+    <p>${q.title}</p>
+    <p>Punctaj maxim: <b>${q.points} p.</b></p>
+    <label>Punctaj acordat:</label>
+    <input class="score-input" type="number" min="0" max="${q.points}"
+     step="0.5" value="0" id="score_${i}"
+     oninput="validateScore(this,${q.points})">
+   </div>`;
+  }
+ });
+ document.getElementById("gradingArea").innerHTML=html;
+}
+
+function validateScore(input,max){
+ let value=Number(input.value);
+ if(value>max)input.value=max;
+ if(value<0)input.value=0;
+}
+
+function calculateResult(){
+ let total=matchingScore;
+ questions.forEach((q,i)=>{
+  if(i!==1){
+   const value=Number(document.getElementById("score_"+i).value);
+   total+=Math.max(0,Math.min(value,q.points));
+  }
+ });
+
+ const percent=(total/70*100).toFixed(1);
+ let feedback="";
+ if(total>=63)feedback="Performanță foarte bună";
+ else if(total>=53)feedback="Performanță bună";
+ else if(total>=42)feedback="Performanță satisfăcătoare";
+ else if(total>=35)feedback="Nivel minim de realizare";
+ else feedback="Este necesară consolidarea cunoștințelor";
+
+ document.getElementById("result").innerHTML=`
+ <div class="result-box">
+ <h3>Rezultatul final</h3>
+ <p><b>Elev:</b> ${escapeHTML(document.getElementById("student").value)}</p>
+ <h2>${total} / 70 puncte</h2>
+ <p>Procent de realizare: ${percent}%</p>
+ <p><b>${feedback}</b></p>
+ </div>`;
+
+ document.getElementById("feedback").innerHTML=`
+ <h3>Centralizarea punctajului</h3>
+ <table>
+ <tr><th>Domeniul de evaluare</th><th>Punctaj obținut</th><th>Punctaj maxim</th></tr>
+ ${makeDomainRow(1)}
+ ${makeDomainRow(2)}
+ ${makeDomainRow(3)}
+ <tr><th>Total</th><th>${total}</th><th>70</th></tr>
+ </table>`;
+
+ document.getElementById("grading").classList.add("hidden");
+ showAnswers();
+}
+
+function makeDomainRow(domain){
+ let obtained=0,maximum=0;
+ questions.forEach((q,i)=>{
+  if(q.domain===domain){
+   obtained+=i===1?matchingScore:Number(document.getElementById("score_"+i).value);
+   maximum+=q.points;
+  }
+ });
+ return `<tr><td>${domainNames[domain]}</td><td>${obtained}</td><td>${maximum}</td></tr>`;
+}
+
+function showAnswers(){
+ let html="<h3>Răspunsurile elevului</h3>";
+
+ questions.forEach((q,i)=>{
+  html+=`<div class="question"><h3>${q.title}</h3>`;
+  q.items.forEach((item,j)=>{
+   const answer=answers[i+"_"+j]||"Fără răspuns";
+   let evaluation="";
+   if(i===1){
+    const correct=q.correct[j];
+    evaluation=answer===correct?
+     '<span style="color:green"> – Corect</span>':
+     `<span style="color:#b23b32"> – Incorect (răspuns: ${correct})</span>`;
+   }
+   html+=`<p><b>${item}</b></p><p>${escapeHTML(answer)}${evaluation}</p><hr>`;
+  });
+  html+="</div>";
+ });
+ document.getElementById("answers").innerHTML=html;
+}
+
+function escapeHTML(value){
+ return String(value)
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#039;");
 }
 
 </script>
-
 </body>
 </html>
