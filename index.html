@@ -797,41 +797,143 @@ function renderQuestion(){
 
  else{
 
-  q.items.forEach((item,i)=>{
+  // GRAFIC ITEMUL 7 – CO2 SI CH4
 
-   const saved=answers[current+"_"+i]||"";
+ if(current===6){
 
-   html+=`
-   <div style="margin-top:20px">
-   <p><b>${item}</b></p>
-   `;
+ html+=`
 
-   if(q.type==="truefalse"){
+ <div class="diagram" style="background:white">
 
-    q.options.forEach(option=>{
+ <h3 style="margin-top:0">
+ Dinamica concentrației gazelor cu efect de seră
+ (CO₂ și CH₄) în aerul atmosferic,
+ în perioada anilor 0–2000
+ </h3>
 
-     html+=`
-     <label class="option">
+ <p class="small">
+ Grafic ilustrativ pentru analiza evoluției concentrațiilor
+ gazelor cu efect de seră.
+ </p>
 
-      <input
-       type="radio"
-       name="answer_${i}"
-       value="${option}"
-       ${saved===option?"checked":""}
-       onchange="saveAnswer(${current},${i},this.value)"
-      >
+ <div style="overflow-x:auto">
 
-      ${option}
+ <svg viewBox="0 0 760 390"
+ style="width:100%;min-width:560px;height:auto"
+ xmlns="http://www.w3.org/2000/svg">
 
-     </label>
-     `;
+ <!-- FUNDAL -->
+ <rect x="65" y="25" width="630" height="290"
+ fill="#ffffff" stroke="#cccccc"/>
 
-    });
+ <!-- GRILA -->
+ <g stroke="#dddddd" stroke-width="1">
+ <line x1="65" y1="75" x2="695" y2="75"/>
+ <line x1="65" y1="125" x2="695" y2="125"/>
+ <line x1="65" y1="175" x2="695" y2="175"/>
+ <line x1="65" y1="225" x2="695" y2="225"/>
+ <line x1="65" y1="275" x2="695" y2="275"/>
+ </g>
 
-   }
+ <!-- AXA CO2 -->
+ <g fill="#176B5B" font-size="12" text-anchor="end">
+ <text x="57" y="279">250</text>
+ <text x="57" y="229">280</text>
+ <text x="57" y="179">310</text>
+ <text x="57" y="129">340</text>
+ <text x="57" y="79">370</text>
+ </g>
 
-   else if(q.type==="choice"){
+ <!-- AXA CH4 -->
+ <g fill="#247BA0" font-size="12" text-anchor="start">
+ <text x="702" y="279">500</text>
+ <text x="702" y="229">800</text>
+ <text x="702" y="179">1100</text>
+ <text x="702" y="129">1400</text>
+ <text x="702" y="79">1700</text>
+ </g>
 
+ <!-- ANI -->
+ <g fill="#333333" font-size="12" text-anchor="middle">
+ <text x="65" y="337">0</text>
+ <text x="222" y="337">500</text>
+ <text x="380" y="337">1000</text>
+ <text x="537" y="337">1500</text>
+ <text x="632" y="337">1800</text>
+ <text x="695" y="337">2000</text>
+ </g>
+
+ <!-- TITLURI AXE -->
+ <g font-size="13" font-weight="bold">
+ <text x="380" y="375" text-anchor="middle">Ani</text>
+ <text transform="translate(15 175) rotate(-90)"
+ text-anchor="middle" fill="#176B5B">CO₂ (ppm)</text>
+ <text transform="translate(750 175) rotate(90)"
+ text-anchor="middle" fill="#247BA0">CH₄ (ppb)</text>
+ </g>
+
+ <!-- CURBA CO2 -->
+ <polyline
+ points="
+ 65,225
+ 222,225
+ 380,225
+ 537,225
+ 632,225
+ 650,216
+ 665,195
+ 680,165
+ 695,75
+ "
+ fill="none"
+ stroke="#176B5B"
+ stroke-width="4"
+ stroke-linejoin="round"
+ stroke-linecap="round"/>
+
+ <!-- CURBA CH4 -->
+ <polyline
+ points="
+ 65,250
+ 222,250
+ 380,250
+ 537,250
+ 632,250
+ 650,238
+ 665,215
+ 680,170
+ 695,65
+ "
+ fill="none"
+ stroke="#247BA0"
+ stroke-width="4"
+ stroke-linejoin="round"
+ stroke-linecap="round"/>
+
+ <!-- LEGENDA -->
+ <line x1="190" y1="355" x2="220" y2="355"
+ stroke="#176B5B" stroke-width="4"/>
+ <text x="226" y="359" font-size="12">CO₂</text>
+
+ <line x1="310" y1="355" x2="340" y2="355"
+ stroke="#247BA0" stroke-width="4"/>
+ <text x="346" y="359" font-size="12">CH₄</text>
+
+ </svg>
+
+ </div>
+
+ <p class="small">
+ Notă: reprezentare schematică, cu valori orientative.
+ Cele două gaze sunt reprezentate pe axe verticale distincte.
+ </p>
+
+ </div>
+
+ `;
+ }
+
+ q.items.forEach((item,i)=>{
     html+=`
     <select onchange="saveAnswer(${current},${i},this.value)">
 
