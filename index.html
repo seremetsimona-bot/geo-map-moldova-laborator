@@ -592,35 +592,79 @@ function updateTimer(){
 
 // =====================================
 // AFISAREA ITEMILOR
+
+// =====================================
+// AFISAREA ITEMILOR – VERSIUNE REPARATA
 // =====================================
 
-function renderQuestion(){
+function renderQuestion() {
 
- const q=questions[current];
+ const q = questions[current];
 
- document.getElementById("counter").textContent=
+ document.getElementById("counter").textContent =
  `Itemul ${current+1} din ${questions.length}`;
 
- document.getElementById("domain").textContent=
+ document.getElementById("domain").textContent =
  domainNames[q.domain];
 
- document.getElementById("bar").style.width=
+ document.getElementById("bar").style.width =
  ((current+1)/questions.length*100)+"%";
 
- let html=`
+ let html = `
  <div class="question">
  <h3>${q.title}</h3>
  <span class="badge">${q.points} puncte</span>
  `;
 
+ // =================================
+ // ITEMUL 1 – ADEVARAT / FALS
+ // =================================
+
+ if(q.type === "truefalse") {
+
+  html += `
+  <p><b>Analizează afirmațiile și selectează varianta corectă.</b></p>
+  `;
+
+  q.items.forEach((item,i)=>{
+
+   const saved = answers[current+"_"+i] || "";
+
+   html += `
+   <div class="question">
+    <p><b>${i+1}. ${item}</b></p>
+    `;
+
+   q.options.forEach(option=>{
+
+    html += `
+    <label class="option">
+     <input
+      type="radio"
+      name="tf_${current}_${i}"
+      value="${option}"
+      ${saved===option?"checked":""}
+      onchange="saveAnswer(${current},${i},this.value)"
+     >
+     ${option}
+    </label>
+    `;
+
+   });
+
+   html += `</div>`;
+
+  });
+
+ }
 
  // =================================
  // ITEMUL 2 – CORESPONDENTA
  // =================================
 
- if(q.type==="matching"){
+ else if(q.type === "matching") {
 
-  html+=`
+  html += `
   <p><b>Stabilește corespondența corectă.
   Unește fiecare obiectiv natural cu categoria corespunzătoare.</b></p>
 
@@ -634,14 +678,8 @@ function renderQuestion(){
 
     <div class="diagram-box abiotic">
      <b>COLOANA A</b>
-
-     <div class="diagram-item">
-      A. Arii naturale protejate
-     </div>
-
-     <div class="diagram-item">
-      B. Monumente ale naturii
-     </div>
+     <div class="diagram-item">A. Arii naturale protejate</div>
+     <div class="diagram-item">B. Monumente ale naturii</div>
     </div>
 
     <div class="diagram-box biotic">
@@ -651,23 +689,19 @@ function renderQuestion(){
     </div>
 
    </div>
-
   </div>
   `;
 
   q.items.forEach((item,i)=>{
 
-   const saved=answers[current+"_"+i]||"";
+   const saved = answers[current+"_"+i] || "";
 
-   html+=`
+   html += `
    <div class="match-row">
-
     <div class="match-name">${item}</div>
 
     <div class="match-category">
-
      <select onchange="saveAnswer(${current},${i},this.value)">
-
       <option value="">Selectează categoria</option>
 
       <option value="A" ${saved==="A"?"selected":""}>
@@ -677,11 +711,8 @@ function renderQuestion(){
       <option value="B" ${saved==="B"?"selected":""}>
        B. Monumente ale naturii
       </option>
-
      </select>
-
     </div>
-
    </div>
    `;
 
@@ -689,44 +720,34 @@ function renderQuestion(){
 
  }
 
-
  // =================================
  // ITEMUL 4 – SCHEMA MEDIULUI
  // =================================
 
- else if(q.type==="environment"){
+ else if(q.type === "environment") {
 
-  html+=`
-
+  html += `
   <h3>Analizează schema interacțiunii componentelor mediului geografic și realizează sarcinile de mai jos:</h3>
 
   <div class="diagram">
 
-   <div class="diagram-title">
-    MEDIUL GEOGRAFIC
-   </div>
+   <div class="diagram-title">MEDIUL GEOGRAFIC</div>
 
    <div class="diagram-grid">
 
     <div class="diagram-box abiotic">
-
      <b>COMPONENTE ABIOTICE</b>
-
      <div class="diagram-item">Relief</div>
      <div class="diagram-item">Climă</div>
      <div class="diagram-item">Ape</div>
      <div class="diagram-item">Sol</div>
-
     </div>
 
     <div class="diagram-box biotic">
-
      <b>COMPONENTE BIOTICE ȘI ANTROPICE</b>
-
      <div class="diagram-item">Vegetație</div>
      <div class="diagram-item">Faună</div>
      <div class="diagram-item">Societate umană</div>
-
     </div>
 
    </div>
@@ -734,7 +755,7 @@ function renderQuestion(){
    <div class="interaction">
     ↕ INTERACȚIUNE ȘI INTERDEPENDENȚĂ ↕
     <p style="font-weight:normal">
-    Schimb de materie și energie între componentele mediului
+     Schimb de materie și energie între componentele mediului
     </p>
    </div>
 
@@ -743,239 +764,160 @@ function renderQuestion(){
    </div>
 
   </div>
-
-
-  <div class="question">
-
-   <label class="task-label">
-    a) Enumeră două componente abiotice. (2 p.)
-   </label>
-
-   <textarea
-    placeholder="Componenta 1 și componenta 2..."
-    oninput="saveAnswer(${current},0,this.value)"
-   >${escapeHTML(answers[current+"_0"]||"")}</textarea>
-
-  </div>
-
-
-  <div class="question">
-
-   <label class="task-label">
-    b) Argumentează, printr-un exemplu, interacțiunea dintre climă și sol. (3 p.)
-   </label>
-
-   <textarea
-    placeholder="Explică relația dintre climă și sol și oferă un exemplu geografic..."
-    oninput="saveAnswer(${current},1,this.value)"
-   >${escapeHTML(answers[current+"_1"]||"")}</textarea>
-
-  </div>
-
-
-  <div class="question">
-
-   <label class="task-label">
-    c) Argumentează, printr-un exemplu, interacțiunea dintre societatea umană și relief. (3 p.)
-   </label>
-
-   <textarea
-    placeholder="Explică modul în care relieful influențează activitatea umană sau invers..."
-    oninput="saveAnswer(${current},2,this.value)"
-   >${escapeHTML(answers[current+"_2"]||"")}</textarea>
-
-  </div>
-
   `;
 
- }
+  q.items.forEach((item,i)=>{
 
+   const saved = answers[current+"_"+i] || "";
 
- // =================================
- // CEILALTI ITEMI
- // =================================
+   html += `
+   <div class="question">
+    <label class="task-label">${item}</label>
 
- else{
-
-  // GRAFIC ITEMUL 7 – CO2 SI CH4
-
- if(current===6){
-
- html+=`
-
- <div class="diagram" style="background:white">
-
- <h3 style="margin-top:0">
- Dinamica concentrației gazelor cu efect de seră
- (CO₂ și CH₄) în aerul atmosferic,
- în perioada anilor 0–2000
- </h3>
-
- <p class="small">
- Grafic ilustrativ pentru analiza evoluției concentrațiilor
- gazelor cu efect de seră.
- </p>
-
- <div style="overflow-x:auto">
-
- <svg viewBox="0 0 760 390"
- style="width:100%;min-width:560px;height:auto"
- xmlns="http://www.w3.org/2000/svg">
-
- <!-- FUNDAL -->
- <rect x="65" y="25" width="630" height="290"
- fill="#ffffff" stroke="#cccccc"/>
-
- <!-- GRILA -->
- <g stroke="#dddddd" stroke-width="1">
- <line x1="65" y1="75" x2="695" y2="75"/>
- <line x1="65" y1="125" x2="695" y2="125"/>
- <line x1="65" y1="175" x2="695" y2="175"/>
- <line x1="65" y1="225" x2="695" y2="225"/>
- <line x1="65" y1="275" x2="695" y2="275"/>
- </g>
-
- <!-- AXA CO2 -->
- <g fill="#176B5B" font-size="12" text-anchor="end">
- <text x="57" y="279">250</text>
- <text x="57" y="229">280</text>
- <text x="57" y="179">310</text>
- <text x="57" y="129">340</text>
- <text x="57" y="79">370</text>
- </g>
-
- <!-- AXA CH4 -->
- <g fill="#247BA0" font-size="12" text-anchor="start">
- <text x="702" y="279">500</text>
- <text x="702" y="229">800</text>
- <text x="702" y="179">1100</text>
- <text x="702" y="129">1400</text>
- <text x="702" y="79">1700</text>
- </g>
-
- <!-- ANI -->
- <g fill="#333333" font-size="12" text-anchor="middle">
- <text x="65" y="337">0</text>
- <text x="222" y="337">500</text>
- <text x="380" y="337">1000</text>
- <text x="537" y="337">1500</text>
- <text x="632" y="337">1800</text>
- <text x="695" y="337">2000</text>
- </g>
-
- <!-- TITLURI AXE -->
- <g font-size="13" font-weight="bold">
- <text x="380" y="375" text-anchor="middle">Ani</text>
- <text transform="translate(15 175) rotate(-90)"
- text-anchor="middle" fill="#176B5B">CO₂ (ppm)</text>
- <text transform="translate(750 175) rotate(90)"
- text-anchor="middle" fill="#247BA0">CH₄ (ppb)</text>
- </g>
-
- <!-- CURBA CO2 -->
- <polyline
- points="
- 65,225
- 222,225
- 380,225
- 537,225
- 632,225
- 650,216
- 665,195
- 680,165
- 695,75
- "
- fill="none"
- stroke="#176B5B"
- stroke-width="4"
- stroke-linejoin="round"
- stroke-linecap="round"/>
-
- <!-- CURBA CH4 -->
- <polyline
- points="
- 65,250
- 222,250
- 380,250
- 537,250
- 632,250
- 650,238
- 665,215
- 680,170
- 695,65
- "
- fill="none"
- stroke="#247BA0"
- stroke-width="4"
- stroke-linejoin="round"
- stroke-linecap="round"/>
-
- <!-- LEGENDA -->
- <line x1="190" y1="355" x2="220" y2="355"
- stroke="#176B5B" stroke-width="4"/>
- <text x="226" y="359" font-size="12">CO₂</text>
-
- <line x1="310" y1="355" x2="340" y2="355"
- stroke="#247BA0" stroke-width="4"/>
- <text x="346" y="359" font-size="12">CH₄</text>
-
- </svg>
-
- </div>
-
- <p class="small">
- Notă: reprezentare schematică, cu valori orientative.
- Cele două gaze sunt reprezentate pe axe verticale distincte.
- </p>
-
- </div>
-
- `;
- }
-
- q.items.forEach((item,i)=>{
-    html+=`
-    <select onchange="saveAnswer(${current},${i},this.value)">
-
-     <option value="">Selectați răspunsul</option>
-    `;
-
-    q.options[i].forEach(option=>{
-
-     html+=`
-     <option value="${option}" ${saved===option?"selected":""}>
-      ${option}
-     </option>
-     `;
-
-    });
-
-    html+=`</select>`;
-
-   }
-
-   else{
-
-    html+=`
     <textarea
      placeholder="Scrieți răspunsul aici..."
      oninput="saveAnswer(${current},${i},this.value)"
     >${escapeHTML(saved)}</textarea>
-    `;
-
-   }
-
-   html+=`</div>`;
+   </div>
+   `;
 
   });
 
  }
 
- html+="</div>";
+ // =================================
+ // CEILALTI ITEMI – RASPUNS DESCHIS
+ // =================================
 
- document.getElementById("questionArea").innerHTML=html;
+ else {
 
- document.getElementById("prev").disabled=current===0;
+  // GRAFICUL ITEMULUI 7 – CO2 SI CH4
+
+  if(current === 6) {
+
+   html += `
+   <div class="diagram" style="background:white">
+
+    <h3 style="margin-top:0">
+     Dinamica concentrației gazelor cu efect de seră
+     (CO₂ și CH₄) în aerul atmosferic,
+     în perioada anilor 0–2000
+    </h3>
+
+    <p class="small">
+     Grafic ilustrativ pentru analiza evoluției concentrațiilor
+     gazelor cu efect de seră.
+    </p>
+
+    <div style="overflow-x:auto">
+
+    <svg viewBox="0 0 760 390"
+     style="width:100%;min-width:560px;height:auto"
+     xmlns="http://www.w3.org/2000/svg">
+
+     <rect x="65" y="25" width="630" height="290"
+      fill="#ffffff" stroke="#cccccc"/>
+
+     <g stroke="#dddddd" stroke-width="1">
+      <line x1="65" y1="75" x2="695" y2="75"/>
+      <line x1="65" y1="125" x2="695" y2="125"/>
+      <line x1="65" y1="175" x2="695" y2="175"/>
+      <line x1="65" y1="225" x2="695" y2="225"/>
+      <line x1="65" y1="275" x2="695" y2="275"/>
+     </g>
+
+     <g fill="#176B5B" font-size="12" text-anchor="end">
+      <text x="57" y="279">250</text>
+      <text x="57" y="229">280</text>
+      <text x="57" y="179">310</text>
+      <text x="57" y="129">340</text>
+      <text x="57" y="79">370</text>
+     </g>
+
+     <g fill="#247BA0" font-size="12" text-anchor="start">
+      <text x="702" y="279">500</text>
+      <text x="702" y="229">800</text>
+      <text x="702" y="179">1100</text>
+      <text x="702" y="129">1400</text>
+      <text x="702" y="79">1700</text>
+     </g>
+
+     <g fill="#333333" font-size="12" text-anchor="middle">
+      <text x="65" y="337">0</text>
+      <text x="222" y="337">500</text>
+      <text x="380" y="337">1000</text>
+      <text x="537" y="337">1500</text>
+      <text x="632" y="337">1800</text>
+      <text x="695" y="337">2000</text>
+     </g>
+
+     <g font-size="13" font-weight="bold">
+      <text x="380" y="375" text-anchor="middle">Ani</text>
+      <text transform="translate(15 175) rotate(-90)"
+       text-anchor="middle" fill="#176B5B">CO₂ (ppm)</text>
+      <text transform="translate(750 175) rotate(90)"
+       text-anchor="middle" fill="#247BA0">CH₄ (ppb)</text>
+     </g>
+
+     <polyline
+      points="65,225 222,225 380,225 537,225 632,225 650,216 665,195 680,165 695,75"
+      fill="none" stroke="#176B5B" stroke-width="4"
+      stroke-linejoin="round" stroke-linecap="round"/>
+
+     <polyline
+      points="65,250 222,250 380,250 537,250 632,250 650,238 665,215 680,170 695,65"
+      fill="none" stroke="#247BA0" stroke-width="4"
+      stroke-linejoin="round" stroke-linecap="round"/>
+
+     <line x1="190" y1="355" x2="220" y2="355"
+      stroke="#176B5B" stroke-width="4"/>
+     <text x="226" y="359" font-size="12">CO₂</text>
+
+     <line x1="310" y1="355" x2="340" y2="355"
+      stroke="#247BA0" stroke-width="4"/>
+     <text x="346" y="359" font-size="12">CH₄</text>
+
+    </svg>
+    </div>
+
+    <p class="small">
+     Notă: reprezentare schematică, cu valori orientative.
+     Cele două gaze sunt reprezentate pe axe verticale distincte.
+    </p>
+
+   </div>
+   `;
+
+  }
+
+  // CERINTELE ITEMILOR 3, 5, 6, 7, 8 SI 9
+
+  q.items.forEach((item,i)=>{
+
+   const saved = answers[current+"_"+i] || "";
+
+   html += `
+   <div class="question">
+
+    <label class="task-label">${item}</label>
+
+    <textarea
+     placeholder="Scrieți răspunsul aici..."
+     oninput="saveAnswer(${current},${i},this.value)"
+    >${escapeHTML(saved)}</textarea>
+
+   </div>
+   `;
+
+  });
+
+ }
+
+ html += `</div>`;
+
+ document.getElementById("questionArea").innerHTML = html;
+
+ document.getElementById("prev").disabled = current===0;
 
  document.getElementById("next").classList.toggle(
   "hidden",current===questions.length-1
@@ -986,6 +928,7 @@ function renderQuestion(){
  );
 
 }
+
 
 
 // =====================================
